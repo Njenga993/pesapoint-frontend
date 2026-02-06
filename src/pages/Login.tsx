@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { FiUser, FiLock, FiAlertCircle, FiEye, FiEyeOff } from "react-icons/fi";
 import styles from "./Login.module.css";
 
 export default function Login() {
   const { login, loading } = useAuth();
-  const navigate = useNavigate();
+  
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -15,15 +14,15 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [focusedField, setFocusedField] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
-    try {
+     try {
       await login(username, password);
-      navigate("/dashboard", { replace: true });
-    } catch (err) {
-      setError("Invalid credentials");
+
+    } catch (err: any) {
+      setError(err.message); // Display the specific error from the API
     }
   };
 

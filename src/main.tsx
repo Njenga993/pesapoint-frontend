@@ -1,19 +1,24 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import { BrowserRouter } from "react-router-dom";
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { BrowserRouter } from 'react-router-dom'; // <-- IMPORT THIS
+import App from './App';
 
-import App from "./App";
-import { AuthProvider } from "./auth/AuthContext";
-import { BusinessProvider } from "./business/BusinessContext";
 
-ReactDOM.createRoot(document.getElementById("root")!).render(
+// Create a client
+const queryClient = new QueryClient();
+
+const root = ReactDOM.createRoot(
+  document.getElementById('root') as HTMLElement
+);
+
+root.render(
   <React.StrictMode>
-    <BrowserRouter>
-      <AuthProvider>
-        <BusinessProvider>
-          <App />
-        </BusinessProvider>
-      </AuthProvider>
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      {/* WRAP YOUR APP WITH THE ROUTER */}
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </QueryClientProvider>
   </React.StrictMode>
 );

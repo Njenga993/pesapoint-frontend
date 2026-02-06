@@ -1,66 +1,65 @@
-import { useEffect } from "react";
-import { Navigate, useLocation } from "react-router-dom";
-import { useBusiness } from "./BusinessContext";
-import type {JSX} from "react"
+import React, { useEffect } from 'react';
+import { Outlet, useNavigate } from 'react-router-dom';
+import { useBusiness } from './BusinessContext';
+import { Spinner } from '../components/ui';
+import AppShell from '../components/Layout/Appshell'; // Import AppShell
 
-interface Props {
-  children: JSX.Element;
-}
+const BusinessGate: React.FC = () => {
+  const { businesses, activeBusiness, loading, error, isError, setActiveBusiness } = useBusiness();
+  const navigate = useNavigate();
 
-export default function BusinessGate({ children }: Props) {
-  const {
-    businesses,
-    activeBusiness,
-    setActiveBusiness,
-    loading,
-  } = useBusiness();
-
-  const location = useLocation();
-
-  /**
-   * Auto-select business if user has exactly one
-   */
   useEffect(() => {
-    if (
-      !loading &&
-      businesses.length === 1 &&
-      !activeBusiness
-    ) {
-      const onlyBusiness = businesses[0];
-
-      setActiveBusiness(onlyBusiness);
-      localStorage.setItem(
-        "active_business_id",
-        String(onlyBusiness.id)
-      );
+    // This effect only handles navigation. It does not render anything.
+    if (loading || isError || error) {
+      return;
     }
-  }, [loading, businesses, activeBusiness, setActiveBusiness]);
 
-  /**
-   * While fetching businesses
-   */
+    // If an active business is already set, no need to do anything.
+    if (activeBusiness) {
+      return;
+    }
+
+    // --- CORE LOGIC: Decide where to go based on the number of businesses ---
+    if (businesses.length === 0) {
+      navigate('/create-business', { replace: true });
+    } else if (businesses.length === 1) {
+      setActiveBusiness(businesses[0]);
+      navigate('/dashboard', { replace: true });
+    } else if (businesses.length > 1) {
+      navigate('/select-business', { replace: true });
+    }
+  }, [businesses, activeBusiness, loading, isError, error, navigate, setActiveBusiness]);
+
+  // --- RENDER LOGIC ---
   if (loading) {
-    return null; // or spinner
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <Spinner size="lg" />
+      </div>
+    );
   }
 
-  /**
-   * Multiple businesses but none selected → force select
-   */
-  if (businesses.length > 1 && !activeBusiness) {
-    if (location.pathname !== "/select-business") {
-      return <Navigate to="/select-business" replace />;
-    }
+  if (isError) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <div className="text-red-500">Error loading business data.</div>
+      </div>
+    );
   }
 
-  /**
-   * Zero businesses (edge case)
-   */
-  if (businesses.length === 0) {
-    return <Navigate to="/login" replace />;
+  // --- THE KEY CHANGE ---
+  // If an active business is set, render the AppShell which contains the page content.
+  if (activeBusiness) {
+    return (
+      <AppShell>
+        <Outlet />
+      </AppShell>
+    );
   }
 
-  /**
-   * Business resolved → allow access
-   */
-  return children;
-}
+  // If we're not loading and have no active business, it means we're about to navigate.
+  // Render nothing briefly to avoid a flash of incorrect content.
+  return null;
+};
+
+export default BusinessGate;

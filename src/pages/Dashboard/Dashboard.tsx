@@ -1,4 +1,5 @@
-// src/pages/Dashboard/Dashboard.tsx
+// src/pages/Dashboard/Dashboard.tsx (Restore this original version)
+
 import { useEffect, useState } from "react";
 import {
   fetchOrders,
@@ -45,7 +46,7 @@ export default function Dashboard() {
   }
 
   if (error) {
-    return <div className={styles.error}>{error}</div>;
+    return <div className={styles.error} style={{ color: 'red', border: '1px solid red', padding: '10px' }}>{error}</div>;
   }
 
   const totalSales = payments.reduce((sum, payment) => {

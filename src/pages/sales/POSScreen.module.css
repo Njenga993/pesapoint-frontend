@@ -1,0 +1,59 @@
+.posScreen {
+  display: flex;
+  height: 100vh;
+  background-color: #f4f4f4;
+}
+
+.productGrid {
+  flex: 3;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.productCard {
+  background: white;
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.productCard:hover {
+  transform: translateY(-5px);
+}
+
+.cartSection {
+  flex: 1;
+  background: white;
+  padding: 1.5rem;
+  border-left: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.cartItems {
+  flex-grow: 1;
+  margin-bottom: 1rem;
+}
+
+.cartItem {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid #eee;
+}
+
+.cartTotal h3 {
+  font-size: 1.5rem;
+  text-align: right;
+}
+
+.checkoutButton {
+  width: 100%;
+}

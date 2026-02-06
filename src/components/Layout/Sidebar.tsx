@@ -11,7 +11,6 @@ import {
   FiDollarSign,
   FiTag,
   FiTrendingUp,
-  FiCreditCard
 } from "react-icons/fi";
 import styles from "./sidebar.module.css";
 
@@ -41,11 +40,11 @@ export default function Sidebar() {
           <span>Sales</span>
         </NavLink>
         
-        <NavLink to="/payments" className={({ isActive }) => 
+        <NavLink to="/inventory" className={({ isActive }) => 
           `${styles.link} ${isActive ? styles.active : ''}`
         }>
-          <FiCreditCard className={styles.icon} />
-          <span>Payments</span>
+          <FiPackage className={styles.icon} />
+          <span>Inventory</span>
         </NavLink>
         
         <NavLink to="/products" className={({ isActive }) => 
